@@ -84,6 +84,8 @@
 ## Certifications
 
 - Scrum Fundamentals Certified (SFC) — [Issuer/Year not specified]
+- **Microsoft Certified: Azure Fundamentals (AZ-900)** (Microsoft) — Earned November 2, 2026
+  - [Verify credential](https://learn.microsoft.com/api/credentials/share/en-us/MuhammadAdeel-8924/D21F9CADE86FDA5D?sharingId=AFA929B43C58C8CC)
 
 ## Education
 

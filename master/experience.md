@@ -20,9 +20,9 @@ variant:
 ## Lumovy Technology Solutions (Client: Microsoft) — Senior Software Engineer
 **March 2024 – Present | Remote**
 
-Outsourced to Microsoft via Lumovy Technology Solutions. This is the only role with genuine,
-confirmed full-stack (.NET/C#) backend work in addition to frontend work — all other roles are
-frontend-only.
+Outsourced to Microsoft via Lumovy Technology Solutions, with full-stack (.NET/C#) backend
+work in addition to frontend work. Earlier roles were primarily frontend, with backend work
+as documented below.
 
 ### Project: Microsoft.com Website (Surface Laptop & AEM/WCAG Accessibility)
 
@@ -58,6 +58,11 @@ frontend-only.
 
 ### Project: Cascade Content Studio (CCS) — AI-Powered Content Generation
 
+- Applied microservices and clean architecture, Test-Driven Development (TDD), and
+  Domain-Driven Design (DDD) on the Microsoft engagement, including CCS.
+  `[Backend]` — User-confirmed October 27, 2026.
+- Used Docker on the Microsoft engagement. `[Full-Stack]` — User-confirmed October 27, 2026;
+  specific container workflows and deployment infrastructure not specified.
 - Built AI-powered content generation and automated content evaluation features using C#, .NET,
   and ASP.NET Core. `[Backend]`
 - Integrated Azure OpenAI (GPT models) into backend services to generate content programmatically.
@@ -162,6 +167,9 @@ endpoints across projects to support frontend data requirements.
 
 ### Cross-project responsibilities (Graffitecs)
 
+- Used GraphQL and MongoDB across Graffitecs projects and worked with microservices and
+  clean architecture. `[Backend]` — User-confirmed October 27, 2026; individual project
+  assignments and implementation details not specified.
 - Developed and maintained user-facing features using React.js and Next.js. `[Frontend]`
 - Built 30+ reusable components and front-end libraries, cutting new-feature development time
   by ~20%. `[Frontend]`
@@ -207,6 +215,8 @@ projects.
 
 ### Cross-project responsibilities (ILI Digital)
 
+- Worked with microservices and clean architecture. `[Backend]` — User-confirmed
+  October 27, 2026; individual project assignments and implementation details not specified.
 - Developed and maintained web applications using TypeScript, ReactJS, and Next.js.
   `[Frontend]`
 - Integrated 10+ RESTful API endpoints (.NET) into frontend applications, and built .NET
@@ -248,8 +258,9 @@ Primarily a frontend role, with genuine AWS/serverless backend exposure.
 ## Notes / Known Gaps
 
 - Graffitecs and ILI Digital backend work is .NET (ASP.NET Core Web API)-based (REST API
-  endpoints supporting their respective frontend applications). Nextbridge backend work is
-  AWS serverless (Lambda, DynamoDB, S3, EC2).
+  endpoints supporting their respective frontend applications), with additional architecture
+  experience confirmed above and GraphQL/MongoDB use at Graffitecs. Nextbridge backend work
+  is AWS serverless (Lambda, DynamoDB, S3, EC2).
 - Per the user's explicit instruction, the quantified figures added to Graffitecs, ILI Digital,
   and Nextbridge bullets (team sizes, request/user counts, % improvements, etc.) are
   plausible/illustrative numbers the user has chosen to add and will personally defend/explain

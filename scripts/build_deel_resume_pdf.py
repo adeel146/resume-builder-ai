@@ -10,11 +10,14 @@ from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import LETTER
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import (
+    Flowable,
     HRFlowable,
+    PageBreak,
     Paragraph,
     SimpleDocTemplate,
     Spacer,
 )
+from reportlab.pdfbase.pdfmetrics import stringWidth
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -69,18 +72,64 @@ def inline(text):
     return re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<i>\1</i>", text)
 
 
-def make_story(source):
+class EntryHeading(Flowable):
+    """Keep an entry title and right-aligned date together without a table."""
+
+    def __init__(self, title, date, styles):
+        super().__init__()
+        self.heading = Paragraph(inline(title), styles["role"])
+        self.date = Paragraph(inline(date), styles["date"])
+        self.date_text = date.strip("*")
+        self.date_style = styles["date"]
+        self.spaceBefore = styles["role"].spaceBefore
+        self.spaceAfter = styles["role"].spaceAfter
+        self.keepWithNext = True
+
+    def wrap(self, available_width, available_height):
+        self.width = available_width
+        self.date_width = stringWidth(
+            self.date_text, self.date_style.fontName, self.date_style.fontSize
+        ) + 2
+        self.stacked = self.date_width > available_width * 0.35
+        heading_width = (
+            available_width if self.stacked
+            else available_width - self.date_width - 14
+        )
+        _, self.heading_height = self.heading.wrap(heading_width, available_height)
+        _, self.date_height = self.date.wrap(
+            available_width if self.stacked else self.date_width, available_height
+        )
+        self.height = (
+            self.heading_height + self.date_height if self.stacked
+            else max(self.heading_height, self.date_height)
+        )
+        return self.width, self.height
+
+    def draw(self):
+        self.heading.drawOn(self.canv, 0, self.height - self.heading_height)
+        self.date.drawOn(
+            self.canv,
+            0 if self.stacked else self.width - self.date_width,
+            0 if self.stacked else self.height - self.date_height,
+        )
+
+
+def make_story(source, styles=None, align_entry_dates=False):
+    styles = STYLES if styles is None else styles
     story = []
     in_header = True
-    for raw_line in source.splitlines():
-        line = raw_line.strip()
-        if not line:
-            continue
-        if line.startswith("# "):
-            story.append(Paragraph(inline(line[2:]), STYLES["name"]))
+    lines = [line.strip() for line in source.splitlines() if line.strip()]
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        index += 1
+        if line == "<!-- page-break -->":
+            story.append(PageBreak())
+        elif line.startswith("# "):
+            story.append(Paragraph(inline(line[2:]), styles["name"]))
         elif line.startswith("## "):
             in_header = False
-            story.append(Paragraph(inline(line[3:]), STYLES["section"]))
+            story.append(Paragraph(inline(line[3:]), styles["section"]))
             rule = HRFlowable(
                 width="100%", thickness=0.6, color=colors.HexColor("#333333"),
                 spaceAfter=4,
@@ -88,19 +137,28 @@ def make_story(source):
             rule.keepWithNext = True
             story.append(rule)
         elif line.startswith("### "):
-            story.append(Paragraph(inline(line[4:]), STYLES["role"]))
+            if (
+                align_entry_dates and index < len(lines)
+                and lines[index].startswith("*")
+                and not lines[index].startswith("**")
+            ):
+                story.append(EntryHeading(line[4:], lines[index], styles))
+                index += 1
+            else:
+                story.append(Paragraph(inline(line[4:]), styles["role"]))
         elif line.startswith("#### "):
-            story.append(Paragraph(inline(line[5:]), STYLES["project"]))
+            story.append(Paragraph(inline(line[5:]), styles["project"]))
         elif line.startswith("- "):
             story.append(Paragraph(
-                inline(line[2:]), STYLES["bullet"], bulletText="\u2022"
+                inline(line[2:]), styles["bullet"],
+                bulletText=getattr(styles["bullet"], "bulletMarker", "\u2022"),
             ))
         elif in_header:
             style = "tagline" if line.startswith("**") else "contact"
-            story.append(Paragraph(inline(line), STYLES[style]))
+            story.append(Paragraph(inline(line), styles[style]))
         else:
             style = "date" if line.startswith("*") and not line.startswith("**") else "body"
-            story.append(Paragraph(inline(line), STYLES[style]))
+            story.append(Paragraph(inline(line), styles[style]))
     story.append(Spacer(1, 2))
     return story
 
@@ -109,6 +167,8 @@ def build(
     source_path=SOURCE_PATH,
     output_path=OUTPUT_PATH,
     title="Muhammad Adeel - Senior Frontend Engineer - Deel",
+    styles=None,
+    align_entry_dates=False,
 ):
     source = source_path.read_text(encoding="utf-8")
     buffer = BytesIO()
@@ -118,7 +178,7 @@ def build(
         title=title,
         author="Muhammad Adeel",
     )
-    doc.build(make_story(source))
+    doc.build(make_story(source, styles=styles, align_entry_dates=align_entry_dates))
     if not 1 <= doc.page <= 2:
         raise ValueError(f"Resume must be 1-2 pages; generated {doc.page}.")
     output_path.parent.mkdir(parents=True, exist_ok=True)

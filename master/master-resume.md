@@ -36,6 +36,7 @@ Bachelor of Business and Information Technology
 
 **Project: Cascade Content Studio (CCS) — AI-Powered Content Generation**
 
+- Applied microservices, clean architecture, Test-Driven Development (TDD), and Domain-Driven Design (DDD) on the Microsoft engagement, including CCS; also used Docker on the Microsoft engagement.
 - Built AI-powered content generation and automated content evaluation features using C#, .NET, ASP.NET Core, and Azure OpenAI (GPT models), designing end-to-end AI workflows: secure REST APIs, prompt engineering, grounding-context preparation, and structured processing of model responses into generated content, quality scores, and actionable recommendations.
 - Optimized Azure OpenAI/GPT prompts to reduce token usage by ~30% while achieving maximum, consistent response quality, lowering per-request AI cost.
 - Used GitHub Copilot, MCP servers, and task-specific AI agents to streamline development and testing, cutting development/testing cycle time by ~25%.
@@ -80,6 +81,7 @@ Bachelor of Business and Information Technology
 
 **Additional responsibilities across projects**
 
+- Used GraphQL and MongoDB across Graffitecs projects and worked with microservices and clean architecture.
 - Developed and maintained user-facing features using React.js and Next.js; built 30+ reusable components and front-end libraries, cutting new-feature development time by ~20%.
 - Optimized applications for performance across devices and browsers, implementing state management with Redux, reducing render/re-render overhead by ~25%.
 - Developed and consumed 15+ .NET (ASP.NET Core Web API) REST API endpoints across projects to support frontend data requirements and third-party integrations.
@@ -101,6 +103,7 @@ Bachelor of Business and Information Technology
 
 **Additional responsibilities**
 
+- Worked with microservices and clean architecture.
 - Developed and maintained web applications using TypeScript, ReactJS, and Next.js, integrating 10+ RESTful API endpoints (.NET) and managing state with Redux.
 - Tested code using Jest and React Testing Library, implementing unit and integration tests; optimized applications for speed and scalability, reducing page-load time by ~25%.
 - Performed code reviews, troubleshot and debugged issues, and wrote technical documentation.
@@ -124,6 +127,8 @@ Bachelor of Business and Information Technology
 
 **Backend (C# & .NET):** C#, .NET Core, ASP.NET Core, Web API, REST APIs, SQL, business logic and data access, authentication and authorization, secure coding practices, Cross-Site Scripting (XSS) prevention
 
+**APIs, Data & Architecture:** GraphQL, MongoDB (Graffitecs projects), microservices, clean architecture (Microsoft/Lumovy, Graffitecs, ILI Digital), Domain-Driven Design (DDD), Test-Driven Development (TDD) (Microsoft/CCS), Docker (Microsoft engagement)
+
 **AI & Developer Productivity:** Azure OpenAI (GPT models), prompt engineering, grounding-context preparation, AI-powered content generation and evaluation, GitHub Copilot, MCP servers, task-specific AI agents
 
 **Testing & Quality:** Jest, React Testing Library, Storybook, Selenium, Playwright (end-to-end regression testing), unit and integration testing, code reviews, debugging, technical documentation
@@ -134,4 +139,6 @@ Bachelor of Business and Information Technology
 
 ## CERTIFICATES
 
+- **Microsoft Certified: Azure Fundamentals (AZ-900)** (Microsoft) — Earned November 2, 2026
+  - [Verify credential](https://learn.microsoft.com/api/credentials/share/en-us/MuhammadAdeel-8924/D21F9CADE86FDA5D?sharingId=AFA929B43C58C8CC)
 - **Scrum Fundamentals Certified (SFC)** (SCRUMstudy)

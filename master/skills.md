@@ -22,6 +22,18 @@ C#  `[Backend]`, .NET Core `[Backend]`, ASP.NET Core `[Backend]`, Web API `[Back
 
 AWS Lambda serverless functions `[Full-Stack]` (Nextbridge), DynamoDB `[Full-Stack]`, S3 `[Full-Stack]`, EC2 `[Full-Stack]`
 
+## Confirmed Backend, Architecture & Delivery Experience
+
+User-confirmed on October 27, 2026:
+
+- GraphQL `[Backend]`, MongoDB `[Backend]` — used on Graffitecs projects; individual projects and implementation details not specified.
+- Docker `[Full-Stack]` — used on the Microsoft engagement through Lumovy Technology Solutions.
+- Microservices `[Backend]`, clean architecture `[Backend]` — used at Microsoft/Lumovy, Graffitecs Solutions, and ILI Digital.
+- Test-Driven Development (TDD) `[Full-Stack]`, Domain-Driven Design (DDD) `[Backend]` — used at Microsoft, including Cascade Content Studio (CCS).
+
+These confirmations establish hands-on use, not specific implementation details, metrics,
+years of proficiency, container orchestration experience, or insurance-regulation expertise.
+
 ## AI & Developer Productivity
 
 Azure OpenAI (GPT models) `[Backend]`, prompt engineering `[Backend]`, grounding-context preparation `[Backend]`, AI-powered content generation and evaluation `[Backend]`, GitHub Copilot `[Full-Stack]`, MCP servers `[Full-Stack]`, task-specific AI agents `[Full-Stack]`

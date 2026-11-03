@@ -105,3 +105,16 @@ layer processing 500+ take-back requests.
 ## Personal / open-source projects
 
 - (None captured yet — add any personal or open-source projects here if you have them; they strengthen a resume alongside employer work.)
+
+## Additional user-confirmed technology context
+
+Confirmed October 27, 2026:
+
+- Microsoft/Lumovy, including CCS: microservices, clean architecture, TDD, and DDD.
+- Microsoft/Lumovy engagement: Docker; not attributed to a specific project or deployment workflow.
+- Graffitecs projects: GraphQL, MongoDB, microservices, and clean architecture; not attributed
+  to individual projects because the user did not specify which ones.
+- ILI Digital: microservices and clean architecture; not attributed to individual projects.
+
+No new metrics, insurance-domain work, named regulations, or additional employment dates
+were confirmed.
