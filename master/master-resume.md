@@ -12,8 +12,9 @@
 
 ## EDUCATION
 
-**University of the Punjab** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *2018*
-Bachelor of Business and Information Technology
+**University of the Punjab New Quaid-i-Azam Campus, Lahore** &nbsp;&nbsp;&nbsp;&nbsp; *Sep 2018 - Jul 2021*  
+Institute of Business and Information Technology (IBIT), Lahore  
+BS in Information Technology
 
 ---
 
