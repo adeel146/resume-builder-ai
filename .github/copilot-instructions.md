@@ -43,33 +43,37 @@ Report the actual score, not a promised minimum. If below target, improve suppor
 and placement, recalculate, then explain any remaining gaps. Never invent claims, change the
 rubric or fixed inputs for points, or sacrifice the agreed layout to reach the target.
 
-Resume layout: after the name/tagline/contact block, use Education, Work Experience, Technical
-Skills, Certifications in that order (omit Certifications if none exist). No standalone
-Summary. Put the bold employer first, then role and dates on a single `####` heading line, and
-bold `Project:` labels beneath it, without markers. Align designation, employer, and project
-labels at the same left edge. Export round bullets (•), not hyphens, with achievement text
-indented 14 pt and the marker at 4 pt; wrap continuation lines to the text indent. Markdown
-`- ` remains list syntax only. Preserve supported CGPA. Follow the
+Future resume format (November 26, 2026): create ONLY one styled PDF, never a plain/simple
+companion. Put a descriptive, supported 1-2-line work summary immediately below the name;
+prefer one line. Then ONE centered contact line: location first (plain text, pin icon), then clickable email/phone/LinkedIn/GitHub short labels
+with small icons. Use actual mailto:, tel:, and https:// targets and verify PDF annotations.
+Use Education, Work Experience, Technical Skills, Certifications in order; omit unsupported
+Certifications. No separate Summary section. Put company and designation on one bold line
+separated by a comma with the plain date right-aligned on that same line (no "Remote"), and
+unbulleted bold Project: labels directly beneath with no extra gap.
+Omit GPA/CGPA from generated resumes but preserve it in master evidence.
+Style follows the Shahroz reference: Times fonts, uppercase bold name, regular-weight summary,
+NO italics anywhere, 11 pt body, black section rules and a gray work timeline. Contact labels
+are short (email address, number, bare LinkedIn handle, bare GitHub username; no https://,
+www. or domain prefixes) with icons, and remain clickable.
+Keep a single text column and 1-2 pages.
+Round bullets use text at 14 pt and marker at 4 pt, with wrapped lines aligned to text.
+Follow the
 [format template](../templates/resume-format-template.md) and
-[Word guidelines](../templates/word-template-guidelines.md). The ATS rubric must score the
-omitted Summary as absent, not count the tagline as Summary or waive its weight.
-
-Top contact block: location on its own centered line, then email | phone | LinkedIn URL |
-GitHub URL on one centered, unwrapped line using visible plain text, no icons. Omit only
-unavailable profiles. Verify readable text, no clipping, and correct PDF extraction.
+[Word guidelines](../templates/word-template-guidelines.md). The ATS review must identify the
+descriptive header summary explicitly; a title/skill list alone is not substantive Summary.
 
 Every description under a project label, including the first context line, must be a bullet.
 Prefer folding context into the first achievement; separate context bullets count toward the
 role's bullet limit. Never generate an unbulleted project-description paragraph.
 
-For future resumes, create ONLY the plain ATS-friendly version (user instruction, November 20,
-2026). Do not create a styled resume or a `-Styled.pdf` companion. Keep `work_timeline=False`
-in the shared PDF builder, with no timeline, company dots, or decorative graphics. Keep text
-single-column and selectable; verify extraction and page count. Leave existing exports unchanged.
+Use `scripts/build_styled_resume_pdf.py` for future exports; subtle work timeline/company dots
+are allowed. Leave existing exports unchanged unless the user requests a current resume update.
 
 Before handing off any future export, run the
 [required export verification](../templates/resume-format-template.md#required-export-verification-current-and-future-resumes)
 against the actual PDFs. Record checks in the application's existing review/notes and distinguish
 PASS, FAIL, and NOT VERIFIED. Recheck after every content, styling, or renderer change. Do not
 equate fixture tests, the heuristic score, or local PDF verification with employer ATS
-certification. Do not change the agreed section order or add Summary solely for scoring.
+certification. Short labels/icons may reduce contact discoverability in some ATS parsers;
+report this risk honestly rather than generate an unwanted plain companion.

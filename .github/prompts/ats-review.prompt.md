@@ -33,11 +33,14 @@ Resume Matcher's Python engine or an employer ATS.
 - Repetition earns no extra credit. Do not infer acronyms, synonyms, or related technologies.
 - Score resume content only: exclude Markdown syntax, HTML comments, hidden content, notes,
   source files, and the JD itself. Do not count section labels as skill evidence.
-- Map the Markdown resume to headline (title below the name), Summary if present, Work Experience,
+- Map the Markdown resume to headline (role phrase in the text below the name), Summary if present, Work Experience,
   Education, Projects, Technical Skills, and other visible sections. An employment title is
   not the headline. Recognize Work Experience as the experience section, including older
   "Professional Experience" documents when scoring, without requiring that older heading.
-  Use the actual submitted wording, not facts found only in `master/`.
+  Use the actual submitted wording, not facts found only in `master/`. A substantive
+  descriptive header summary can serve as Summary without a separate heading; explicitly
+  identify its text. A title/skill list alone is only a headline. For linked contacts,
+  score visible labels only, not hidden URI targets; verify those separately.
 
 ### Components
 
@@ -73,10 +76,11 @@ Resume Matcher's Python engine or an employer ATS.
    - Count only visible substantive content, not empty headings or placeholders. Score is
      present checks divided by five times 100. Show all five checks.
    - This presence check does not replace the stricter contact/readiness checks below.
-   - The default template intentionally has no Summary, so its section score is at most
-     **80/100**. A headline/tagline is not a Summary. Keep the five checks and weights unchanged;
-     report the lost points without making the requested omission a readiness blocker or
-     recommending an extra section solely to raise the score.
+   - The current template uses a descriptive summary under the name without a separate
+     Summary heading. Count it only when substantive; a title/skill list alone is absent.
+     For email/phone presence, a visible Email/Phone label with a verified mailto:/tel: target
+     counts as contact evidence. Unverified targets do not. Keep all five checks and weights.
+     Older title-only documents may still score at most 80/100; do not silently reinterpret them.
 
 5. **Date consistency (10%)**
    - Inspect date tokens in date-range fields of visible experience, education, projects, and
@@ -116,7 +120,7 @@ If an exported document has not actually been parsed or measured, mark PDF parsi
 and rendered line-length checks **NOT VERIFIED**; do not report them as passed from Markdown alone.
 For current and future exports, complete the
 [required export verification](../../templates/resume-format-template.md#required-export-verification-current-and-future-resumes)
-against the actual plain ATS-friendly PDF. Report formatting/parsing results separately from the
+against the actual styled PDF, including its contact link annotations. Report formatting/parsing results separately from the
 ATS alignment score and claim accuracy. Do not treat this local verification as employer ATS
 certification.
 
@@ -140,8 +144,10 @@ certification.
 10. Seniority mismatch
 11. Recruiter readability: first-half-of-page-1 scan, max 5 bullets per role, no bullet over
     2 lines, 2-page cap.
-12. ATS parsing risks: tables, columns, graphics, icons, unusual headings, text in headers or
-    footers, hidden text, leftover HTML comments or markers.
+12. ATS parsing risks: tables, columns, unusual headings, text in headers/footers, hidden text
+    and leftover syntax. Small contact icons, shortened clickable links and a subtle work
+    timeline are intentional styling choices; flag discoverability risks honestly, not as
+    automatic blockers or a reason to generate a plain companion.
 13. **ASI bullet quality and technical accuracy:** check every experience bullet, including
     approved AI suggestions, for a specific action/implementation, the actual situation or
     requirement addressed, and supported practical impact where known. Flag technology-only
@@ -156,7 +162,7 @@ certification.
     in a technical interview for this JD, and rate how well the candidate's real experience
     (from `master/` and `confirmed-additions.md`) supports each.
 15. **Apply-ready verification**: no placeholders, comments, or tags; complete contact details in
-    the body; one column and standard headings only; plain bullets and plain-text links;
+    the body; one column and standard headings; round bullets and verified clickable contacts;
     consistent dates and fonts; within 2 pages; exportable as DOCX or a text-based PDF. List any
     failure as a blocking issue.
 16. **AI-tone check**: flag banned words (cutting-edge, revolutionized, seamless, comprehensive,
@@ -164,25 +170,30 @@ certification.
     repeated opening verbs within a role, a uniform bullet pattern, a metric on more than half
     the bullets in a role, cause-and-effect claims that can't be defended, and bullets the
     candidate couldn't explain for two minutes using real details.
-17. **Requested layout**: after the name/tagline/contact block, verify Education, Work Experience,
+17. **Requested layout**: after the name/summary/contact block, verify Education, Work Experience,
     Technical Skills, Certifications in that order (omit Certifications if none exist).
-    No standalone Summary or top-level work Projects section. Work entries use a bold employer
-    first, a `####` designation heading with dates on the next line, and bold
-    `Project:` labels beneath it. Align designation, company, and project labels at the same
+    No standalone Summary or top-level work Projects section. Work entries use one bold line
+    containing company and designation separated by a comma, with a plain non-italic date
+    right-aligned on that same line, and bold
+    `Project:` labels directly beneath it. Align designation, company, and project labels at the same
     left edge; project labels have no marker. Exported achievement/certification bullets must
     use •, with text indented 14 pt, marker at 4 pt, and wrapped lines aligned with the text.
-    Markdown `- ` is list syntax, not a rendered hyphen. Preserve supported CGPA. Do not count project labels as
-    achievement bullets. Require only one plain ATS-friendly export; do not generate a styled
-    resume or `-Styled.pdf` companion. Reject timelines, company dots, decorative graphics,
-    and columns; keep `work_timeline=False`. Do not infer rendered alignment from Markdown
-    alone. Verify extracted text and page count against the source, and recommend this PDF
-    for ATS uploads. Leave existing exports unchanged.
+    Markdown `- ` is list syntax, not a rendered hyphen. Omit GPA/CGPA from generated resumes;
+    preserve master evidence. Do not count project labels as achievement bullets.
+    Require only one styled PDF; never generate a plain/simple companion. Allow small contact
+    icons and subtle rules/timeline; reject columns, tables, photos and charts. Verify actual
+    extracted text, annotations, standard fonts/spacing and 1-2 pages, not Markdown alone.
+    Leave existing exports unchanged unless the user requests a current update.
     Check that the first description beneath each project label is a round bullet too, not
     an unbulleted context paragraph. A separate context bullet counts toward the role's
     5-bullet limit; prefer context integrated into the first achievement.
-    In the top contact block, verify location is separate and email | phone | LinkedIn URL |
-    GitHub URL share one centered, readable line without clipping or wrapping. Omit only
-    unavailable profiles, and verify all supplied values extract in order as visible text.
+    Verify a descriptive, supported 1-2-line work summary immediately beneath the name.
+    Location, email | phone | LinkedIn | GitHub share one centered, readable line (location
+    first, plain text, not a link) with small icons, without clipping or wrapping. Labels must be the
+    short form (email address, number, bare LinkedIn handle, bare GitHub username; no
+    https://, www. or domain prefix). Verify no italic fonts or spans in the PDF. Omit only unavailable
+    profiles. Compare extracted labels and actual mailto:, tel:, https:// annotation targets
+    to source/master records; hidden link targets are not visible keyword evidence.
 
 ## Output
 

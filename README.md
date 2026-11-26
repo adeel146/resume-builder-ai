@@ -46,14 +46,19 @@ resume-builder/
 
 ## Resume layout
 
-Center the name, tagline, and contact block. Keep location on a separate line; put email,
-phone, LinkedIn URL, and GitHub URL together on one centered line, separated by `|`, with
-visible text rather than icons. Verify the contact line fits without wrapping or clipping.
+Future resumes use the styled-only format requested on November 26, 2026.
+Center the name and a concise descriptive 1-2-line work summary immediately beneath it.
+Prefer one line, such as "Senior Full Stack Engineer delivering AI integrations and web
+applications with AEM, .NET and React.js", using only supported strengths.
+Put the location first on the same centered line as the clickable email, phone, LinkedIn and GitHub
+entries, with icons and short labels (email address, number, bare handle/username, no
+`https://` or `www.`). Verify the actual mailto:, tel: and https:// targets.
 
-After the name, one-line tagline, and contact details, use **Education, Work Experience,
-Technical Skills, Certifications** in that order. Keep CGPA when supported by the master
-records. Work entries put the bold employer first, the bold designation and dates on the next
-line, and bold `Project:` labels beneath it. Align all three at the same left edge, with no
+After the header use **Education, Work Experience, Technical Skills, Certifications** in
+that order. Omit GPA/CGPA in generated resumes, retaining the value in master evidence.
+Put company and designation together on one bold line separated by a comma, with the plain
+date right-aligned on the same line, and bold `Project:` labels directly below. The look
+follows the Shahroz reference (Times fonts, uppercase name, no italics anywhere). Align headings and project labels at the same left edge, with no
 marker before project labels. Export achievement/certification bullets as • (not hyphens),
 with a small hanging indent: text at 14 pt and marker at 4 pt from that edge. Markdown `- `
 is list syntax only. Follow the
@@ -64,26 +69,31 @@ Every description below a project label, including the first context line, must 
 Only the project label itself remains unbulleted. Future resumes should integrate context into
 the first achievement where possible; separate context bullets count toward the role's limit.
 
-There is no standalone Summary section in this layout. Under the unchanged ATS rubric this
-means section completeness is at most 80/100 (a 3-point reduction in the overall score when
-all five components are scorable). This intentional layout choice is not a readiness blocker.
+There is no standalone Summary section; the descriptive header supplies substantive summary
+content. Review identifies that text explicitly; a title/skill list alone still does not count.
+Keep Times fonts at 11 pt body text, consistent paragraph spacing and 1-2 pages.
 Existing application drafts and exported PDFs are not reformatted automatically.
 
-### ATS-friendly PDF exports
+### Styled-only PDF exports
 
-For future resumes, export only one plain ATS-friendly PDF from the Markdown source.
-Do not create a styled resume or a `-Styled.pdf` companion. Leave existing exports unchanged.
+For future resumes, export only one styled PDF from the Markdown source with a `-Styled.pdf`
+suffix. Do not create a plain/simple companion. Leave unrelated existing exports unchanged.
 
-Keep `work_timeline=False` in the shared builder in `scripts/build_deel_resume_pdf.py`.
-Use a single-column layout without timelines, company dots, or decorative graphics.
-Verify extracted text against the source and check the actual page count. This PDF is
-recommended for ATS uploads, but local verification does not guarantee every employer ATS
-will parse it identically.
+Use the future-format builder with the source shape in the format template:
+
+```powershell
+python scripts\build_styled_resume_pdf.py --source output\universal-full-stack\resume.md --output output\universal-full-stack\Muhammad-Adeel-Senior-Full-Stack-Engineer-Resume-Styled.pdf
+```
+
+Use a single-column layout, compact vector contact icons, clean rules and a subtle work
+timeline. Verify extracted visible text, full contact targets in PDF annotations and the
+actual page count. Short labels/icons can reduce contact discoverability in some ATS parsers;
+local verification does not guarantee every employer ATS will parse the document identically.
 
 Every current/future export must pass the
 [required export verification](templates/resume-format-template.md#required-export-verification-current-and-future-resumes)
 before its formatting checks are reported as passed. This checks actual extracted content,
-reading order, contact-line fit, bullets, legibility, page count, and absence of decoration.
+reading order, contact links/line fit, bullets, legibility, page count, and restrained styling.
 The renderer blocks a wrapped contact line without replacing an existing PDF. Fixture tests
 supplement, but never replace, checking the final application-specific files.
 
@@ -145,16 +155,15 @@ Three reusable variants are available without a company-specific job description
 | Backend: C#, ASP.NET Core, APIs, SQL, cloud services | [Markdown](output/universal-backend/resume.md) | [Backend PDF](output/universal-backend/Muhammad-Adeel-Senior-Backend-Engineer-Resume-Styled.pdf) |
 | Full stack: React.js/Next.js and C#/.NET application delivery | [Markdown](output/universal-full-stack/resume.md) | [Full-stack PDF](output/universal-full-stack/Muhammad-Adeel-Senior-Full-Stack-Engineer-Resume-Styled.pdf) |
 
-The linked styled PDFs are existing legacy exports, not the format for future resumes.
-Future exports must follow the ATS-friendly-only policy above. These are broad starting points for the documented stacks, not universal matches
+The frontend/backend links are legacy exports. The full-stack resume now uses the current
+styled-only format above. These are broad starting points for the documented stacks, not universal matches
 for every frontend, backend, or full-stack position. Unsupported technologies were not added,
 and historical employment titles were preserved, including frontend titles in the backend
 variant. For a particular posting, use the normal analysis, tailoring, and ATS-review workflow.
 There is no job-specific keyword, title-match, or requirement-coverage score without a JD.
 
 The existing `scripts/build_universal_resumes_pdf.py` generates legacy styled exports;
-do not use it unchanged for future resumes. Use the shared builder with
-`work_timeline=False` to produce only the ATS-friendly PDF.
+use `scripts/build_styled_resume_pdf.py` for the new combined-heading/clickable-contact format.
 
 ### Export review (November 20, 2026)
 
@@ -208,3 +217,36 @@ Other existing resume exports were not regenerated.
 - **NOT VERIFIED:** Independent visual inspection, exhaustive overlap and continuation-line
   checks, hidden-text analysis, and employer ATS parsing. These local checks do not
   certify compatibility with a proprietary ATS. Use the plain PDF for ATS uploads.
+
+### Styled-only format update (November 26, 2026)
+
+This preference supersedes the earlier plain-only export policy and the previous full-stack
+export review above. Future resumes use only the styled PDF workflow. The current full-stack
+source and styled PDF were also updated at the user's request. No plain PDF was generated
+in this revision; the older plain file and unrelated exports were left unchanged.
+
+Revision for the Shahroz reference style: dates moved onto the company line, "Remote" removed,
+all italics removed, Times fonts adopted, the LinkedIn URL set to
+`https://www.linkedin.com/in/adeel-software-engineer/` (master record updated too) and
+contact labels shortened.
+
+- **PASS:** A one-line regular-weight summary appears directly beneath the uppercase name.
+  The contact row shows short labels (`adeelmuhammad146@gmail.com`, `+92 307 4377962`,
+  `adeel-software-engineer`, `adeel146`) with colored icons; four verified
+  mailto:/tel:/https:// PDF link annotations carry the full supported targets.
+- **PASS:** Every employer and historical designation shares one bold line with its plain
+  date right-aligned on that same line ("March 2024 - Present", no "Remote"). The project
+  label sits directly beneath (0 pt gap). GPA/CGPA is absent; Sep 2017 - Jul 2021 is preserved.
+- **PASS:** The final styled PDF has two pages of selectable, unencrypted text. Extracted
+  content matches the complete source in reading order, excluding profile-badge lettering.
+  No leftover syntax, `https://`/`www.` text, replacement/control characters or images.
+- **PASS:** No italic fonts or italic text spans exist in the PDF (Times-Roman/Times-Bold only,
+  plus Helvetica for icon badges and a Vera bullet glyph). Text stays inside margins; bullets
+  are U+2022 with 4 pt markers and 14 pt indents; every bullet is at most two lines.
+- **PASS:** Both pages were visually inspected against the reference style: clean rules, gray
+  timeline with dots at companies and later projects, and no clipping or orphaned headings.
+- **PASS:** All 22 shared PDF renderer tests pass, including short-label enforcement,
+  italic/"Remote"/asterisk-date rejection, same-line dates and no-overwrite on failure.
+- **NOT VERIFIED:** Exhaustive glyph-level overlap/hidden-text analysis and employer ATS parsing.
+  Short labels/icons can reduce contact discoverability in some parsers; these local checks
+  are not an ATS compatibility guarantee.

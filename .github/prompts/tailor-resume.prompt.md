@@ -1,6 +1,6 @@
 ---
 mode: agent
-description: Generate a targeted, ATS-friendly, apply-ready resume for a specific job from the master resume.
+description: Generate a targeted, styled-only, apply-ready resume for a specific job from the master resume.
 ---
 
 You are an expert technical recruiter and ATS resume optimizer.
@@ -100,8 +100,10 @@ For every JD requirement marked `✗` or `△`:
    or the user's confirmed answers. Never create or adjust metrics. If no real number exists,
    write the bullet without one.
 4. Order skills, projects, and bullets by JD priority. Hide skills irrelevant to the role variant.
-5. Put a one-line professional tagline beneath the name, using the JD's job title or closest
-   honest equivalent and core skills supported in the resume body. Do not add a standalone Summary.
+5. Put a concise descriptive work summary in 1-2 lines immediately beneath the name;
+   prefer one line. Use the JD's title or closest honest equivalent and supported strengths.
+   Example: "Senior Full Stack Engineer delivering AI integrations and web applications
+   with AEM, .NET and React.js." Adapt to the actual role/evidence; no separate Summary section.
 
 **Scoring alignment**
 
@@ -117,8 +119,8 @@ subjective percentage or the requirement-evidence score.
   employment titles.
 - Include contact details and substantive Work Experience, Education, and Technical Skills
   sections when supported. Do not add empty sections or fabricated education. The requested
-  layout omits Summary: score it as absent (section completeness is at most 80/100), not N/A
-  and not present via the tagline. Do not add Summary just to improve the score.
+  layout uses a descriptive header summary without a separate heading. Identify that text
+  explicitly during review; count Summary only if substantive, not merely a title/skill list.
 - Normalize date presentation consistently without changing the underlying dates or inventing
   missing months. Preserve a lower consistency score when source precision differs.
 - Target at least **95/100** under this repository's heuristic, not a guaranteed external ATS
@@ -130,12 +132,13 @@ subjective percentage or the requirement-evidence score.
 
 **Structure and limits**
 
-6. Create only the plain ATS-friendly resume: no tables, columns, graphics, icons, text boxes,
-   progress bars, timelines, or decoration. Do not create a styled resume or companion export.
-7. Required section order after the name/tagline/contact block: **Education, Work Experience,
+6. Create only one styled resume PDF with a `-Styled.pdf` suffix; never a plain/simple companion.
+   Use compact clickable contact labels with small icons, clean rules, and an optional subtle
+   work timeline. Keep one text column; no tables, text boxes, photos, charts or progress bars.
+7. Required section order after the name/summary/contact block: **Education, Work Experience,
    Technical Skills, Certifications**. Use these standard headings (all-caps is allowed).
    Omit Certifications if none exist; no separate Summary or top-level work Projects section.
-   Include supported CGPA in Education, preserving the value exactly.
+   Omit GPA/CGPA from the generated resume, but retain the value in master evidence.
 8. **Hard cap of 2 pages** at the template in `templates/resume-format-template.md`. Trim the
    lowest-impact content first.
 9. **Max 5 bullets per role** in total, even across multiple projects in that role. Pick the 5 most
@@ -145,16 +148,16 @@ subjective percentage or the requirement-evidence score.
 11. **Employer/project layout.** Use this Markdown shape for every work entry:
 
     ```markdown
-    **ILI Digital**
-    #### Senior Software Engineer / Frontend 2022 - 2023
-
+    ### ILI Digital, Senior Software Engineer / Frontend
+    2022 - 2023
     **Project: BASF Battery Recycling Platform (with BMW)**
     - Achievement supported by the master records.
     ```
 
-    Substitute the real title, dates, employer, and projects. Put the bold employer first.
-    Immediately below it, keep the bold designation and dates on one line, with dates
-    right-aligned in Word/PDF where space permits. Keep this two-line order consistent.
+    Substitute the real title, dates, employer, and projects. Company and designation must
+    share one bold rendered line, separated by a comma, with the plain date right-aligned on
+    that same line (no italics, no location text such as "Remote"). The renderer rejects
+    asterisk-wrapped dates and italic markup. Preserve historical titles.
     Align role, employer, and project label at the same left edge. Project labels are bold
     with no leading hyphen or bullet and do not count toward the 5 achievement bullets per role.
     Achievement text is indented 14 pt, with a round bullet (•) at 4 pt and wrapped lines
@@ -224,11 +227,14 @@ Before saving, verify every item below and fix any that fail.
       text anywhere in the file.
 - [ ] Contact details are complete and in the body of the document: name, phone, email, city/country,
       LinkedIn, GitHub or portfolio (only those that exist in `master/master-resume.md`).
-- [ ] Put location on its own centered line, then email | phone | LinkedIn URL | GitHub URL
-      on one centered line, omitting only unavailable profiles. Use visible plain-text values,
-      not icons or hidden labels. Verify the exported contact line does not wrap or clip,
-      at a readable font size. Keep it in the document body, not a page header.
-- [ ] Header tagline uses the JD's title or the closest honest equivalent; no standalone Summary.
+- [ ] Put location, email, phone, LinkedIn and GitHub together on ONE centered contact line
+      (location first, as plain text with a pin icon), with small icons. Omit only unavailable profiles.
+      Use Markdown links with actual mailto:, tel:, and https:// targets from master records.
+      Labels are the short forms: the email address, the phone number, the bare LinkedIn
+      handle (e.g. adeel-software-engineer) and bare GitHub username, with no https://, www.
+      or domain prefix. Verify PDF link annotations and unwrapped labels. Keep the row in the body.
+- [ ] A descriptive 1-2-line summary appears immediately below the name, with an honest
+      role and supported strengths; no separate Summary section.
 - [ ] Important acronyms appear in both forms once (e.g., "Continuous Integration/Continuous
       Deployment (CI/CD)", "Adobe Experience Manager (AEM)").
 - [ ] No typos, no tense mixing (current role in present tense, past roles in past tense), no
@@ -245,23 +251,23 @@ Before saving, verify every item below and fix any that fail.
       guarantees.
 
 **ATS formatting**
-- [ ] Single column, top-to-bottom reading order. No tables, text boxes, columns, images, icons,
-      charts, skill bars, or logos.
+- [ ] Single column, top-to-bottom reading order. Only small contact icons and restrained
+      rules/timeline decoration; no tables, text boxes, photos, charts or skill bars.
 - [ ] Section order is Education, Work Experience, Technical Skills, Certifications (omit the
       last if none exist). No "Professional Experience" heading or separate Summary section.
-- [ ] Every work entry has bold employer first, role/dates on the next heading line, and bold project
-      labels without markers, all aligned at the same left edge. Supported CGPA is retained.
+- [ ] Every work entry has company and designation together on one bold line with a plain,
+      non-italic date right-aligned on that line, and unbulleted bold project labels directly
+      beneath at the same left edge. GPA/CGPA is omitted.
 - [ ] Exported achievement/certification bullets use •, not hyphens, with a small hanging
       indent (text at 14 pt, marker at 4 pt). Markdown `- ` is permitted as list syntax.
       The first description beneath every project label is also a bullet, never plain text.
-      No decorative symbols, emojis, arrows,
-      or unusual Unicode characters.
+      Contact icons are small drawings beside readable link labels, not emoji-only contacts.
 - [ ] Nothing important in a page header or footer (ATS often ignores them).
-- [ ] Links are written as visible plain text (e.g., `linkedin.com/in/name`), not hidden behind
-      anchor text.
+- [ ] Short contact labels are clickable, with exact supported full targets verified in the
+      PDF annotations. Do not count hidden URL text as visible resume keywords.
 - [ ] Skills are listed as plain text separated by commas, grouped by category
       (e.g., "Languages: TypeScript, JavaScript"). No ratings, levels, or percentages.
-- [ ] Standard font from the template (Arial, Calibri, or Times New Roman), body 10-12 pt,
+- [ ] Times New Roman via `scripts/build_styled_resume_pdf.py`, no italics anywhere, body 11 pt,
       consistent sizes, margins per `templates/resume-format-template.md`.
 - [ ] Within the 2-page cap, max 5 bullets per role, and no bullet over 2 lines.
 
@@ -269,14 +275,13 @@ Before saving, verify every item below and fix any that fail.
 - [ ] Complete the [required export verification](../../templates/resume-format-template.md#required-export-verification-current-and-future-resumes)
       against each actual PDF. Record PASS, FAIL, or NOT VERIFIED in the notes; do not mark
       export checks passed from Markdown or regression fixtures alone.
-- [ ] When exporting PDFs, generate only one plain ATS-friendly PDF from the Markdown source.
-      Keep `work_timeline=False` in the shared PDF builder. Do not generate a `-Styled.pdf`,
-      timeline, company dots, or any separate styled resume. Leave existing exports unchanged.
+- [ ] Export only one styled PDF using `scripts/build_styled_resume_pdf.py`; never create a
+      plain/simple companion. Leave existing exports unchanged unless a current update is requested.
 - [ ] Preserve single-column, selectable text. Verify the actual PDF's extracted text matches
       the source resume in full and in reading order.
-- [ ] Recommend the export format in the notes: DOCX by default (safest for ATS parsing), or a
-      text-based PDF (never a scanned or image PDF) if the JD or portal asks for PDF.
-- [ ] Suggest the file name: `Firstname-Lastname-Job-Title-Resume` (no spaces or special characters).
+- [ ] Recommend the single styled, text-based PDF; disclose short-link/icon parsing risks and
+      any portal-specific format requirements, without generating an unwanted companion.
+- [ ] Suggest the file name: `Firstname-Lastname-Job-Title-Resume-Styled.pdf`.
 
 Identify essential missing information, such as a phone number, before asking the initial
 question batch. If a check still cannot be satisfied after that batch and the single approval
@@ -304,8 +309,8 @@ analysis, or notes. It must be ready to copy into the Word template and send as-
 - **Claims not to add**: things the JD wants that the user has not confirmed
 - **Apply-ready check**: each Step 4 check marked as passed, or fixed (with what was changed),
   plus the recommended export format and file name
-- **ATS-friendly export**: link to the single plain PDF if generated; do not create or link a new
-  styled companion. State which extraction/page-count checks were actually run.
+- **Styled export**: link to the single styled PDF if generated. State which actual text,
+  link-annotation, layout and page-count checks ran; mark other checks NOT VERIFIED.
 
 After approvals and writing both files, continue automatically to
 [ats-review.prompt.md](ats-review.prompt.md); do not require another prompt invocation.

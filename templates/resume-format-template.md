@@ -1,110 +1,137 @@
-# Resume Format Template (structure reference only)
+# Styled Resume Format Template
 
-> Source: "Shahroz Sarfraz SQA Engineer" resume — used ONLY as a layout/structure reference.
-> Do NOT reuse any of its content, metrics, or wording. All content must come from `master/` files.
+Future resumes use this format (user preference, November 26, 2026). It replaces the
+previous plain-only format. Use master records for all claims; the reference resume
+provides layout inspiration only, never candidate content.
 
 ## Layout rules
 
+The layout follows the supplied "Shahroz Sarfraz SQA Engineer" reference: Times serif,
+uppercase bold name, rule-underlined section headings, company/date on one line, and a
+gray work timeline with dots.
+
 1. **Header**
-   - Full name, centered/bold, large.
-   - One-line professional tagline directly under the name (honest role + core strengths).
-   - Location (and relocation preference if supported) on its own centered line.
-   - One centered, unwrapped plain-text contact line: Email | Phone | LinkedIn | GitHub.
-     Use visible email, phone, and profile URLs, not icons or hidden link labels. Omit only
-     unavailable profiles; never invent them. Verify it fits the printable width at a readable
-     font size, without clipping, tables, or text boxes.
+   - Center the bold, uppercase name, about 18 pt.
+   - Immediately beneath it, place a regular-weight (not bold) descriptive summary in 1-2
+     lines at 11 pt. Prefer one line, for example: "Senior Full Stack Engineer delivering
+     AI integrations and web applications with AEM, .NET and React.js."
+     Adapt the honest title and supported strengths to the role; do not invent skills.
+   - Use ONE centered contact line, in this order: location, email, phone, LinkedIn, GitHub.
+     Location is plain black text with a small pin icon (not a link), e.g. `Lahore, Pakistan`.
+     The others each have a small colored icon plus a short
+     label: the email address, the phone number, the bare LinkedIn handle and the bare
+     GitHub username. Do not display `https://`, `www.`, `linkedin.com/in/` or `github.com/`.
+     Email, LinkedIn and GitHub labels are blue and underlined; the phone is black.
+     All four stay clickable. Source shape (actual supported values, no placeholders):
+     `City, Country | [name@example.com](mailto:name@example.com) | [+92 300 0000000](tel:+923000000000) | [handle](https://www.linkedin.com/in/handle/) | [username](https://github.com/username)`
+     The header is exactly three source lines (name, summary, contact row). The renderer
+     rejects labels that are not the short form of their target and fails rather than wrap
+     the row. Omit only unavailable profiles. Verify PDF link annotations contain the full targets.
 
-2. **EDUCATION** (section header, bold, small-caps or all-caps, underlined/ruled)
-   - Institution name (bold) — right-aligned dates on the same line.
-   - Degree/program name — right-aligned CGPA/GPA if available on the same line.
+2. **EDUCATION**
+   - Bold institution on the left, with plain right-aligned dates on the same line.
+   - Bold institute/department line, then the degree in regular weight.
+   - Omit GPA/CGPA from generated resumes even if present in master records.
+     Retain the original value in master records; this is a presentation choice.
 
-3. **WORK EXPERIENCE** (section header)
-   - Put the employer in bold first, then the bold role title with dates on the next line;
-     right-align dates in the exported document without tables, text boxes, or manual space padding.
-     Use this two-line layout consistently; a location suffix may remain regular weight.
-   - Align the designation, employer, and bold **Project: <Project Name>** label at the same
-     left edge. Project labels have no hyphen or bullet marker.
-   - Indent achievement text 14 pt from that edge, with a round bullet (•) at 4 pt and
-     wrapped lines aligned with the achievement text (a hanging indent). Do not pad with spaces.
-     Keep each project beneath its actual employer, not in a separate top-level Projects section.
-   - Every description beneath a project label, including its first context line, is a bullet.
-     Prefer integrating context into the first achievement; separate context bullets count
-     toward the role's bullet limit. No plain-text context paragraphs.
-   - Bullets are concise (1-2 lines), with real tools, actions, and outcomes; quantify only
-     when a supported metric exists. Keep the 5-achievement-bullets-per-role limit for
-     targeted resumes; project labels do not count as achievement bullets.
+3. **WORK EXPERIENCE**
+   - Put the company and historical designation together on one bold line, separated
+     by a comma: `Lumovy Technology Solutions (Client: Microsoft), Senior Software Engineer`.
+   - Right-align plain dates on that same line, for example `March 2024 - Present`.
+     Do not add location text such as "Remote" to the date. Do not invent missing months.
+   - The bold `Project:` label sits directly below with no extra gap, at the same left
+     edge. Project labels are unbulleted; keep them under their actual employer.
+   - Export round bullets (U+2022): marker at 4 pt, text at 14 pt from the entry edge,
+     with wrapped lines aligned to the text. Markdown `- ` is source list syntax only.
+   - Every project description, including the first context line, is a bullet.
+     Prefer integrating context into the first achievement.
+   - For targeted resumes, use at most 5 achievement bullets per role, 1-2 rendered
+     lines per bullet, and only supported actions, context, outcomes and metrics.
 
-4. **TECHNICAL SKILLS** (section header)
-   - One category per paragraph: **Category label (bold):** comma-separated skills/tools.
-     Natural wrapping is allowed; do not use tables or shrink text to force a single line.
-   - Categories are grouped by purpose (e.g., scripting languages, testing tools, API tools, platform skills, version control, bug tracking) rather than generic "hard/soft skills."
+4. **TECHNICAL SKILLS**
+   - Bold category labels with comma-separated skills and natural wrapping.
+     No tables, skill ratings or progress bars.
 
-5. **CERTIFICATIONS** (section header)
-   - Bullet list, each: certificate name (bold) — issuing platform/organization in parentheses.
-   - Include only real credentials. Omit the section if none exist.
+5. **CERTIFICATIONS**
+   - Round bullets with bold credential names and issuer in parentheses.
+     Omit this section if no real credentials exist.
 
-## Markdown entry shape
+## Source shape
 
 ```markdown
+# FIRSTNAME LASTNAME
+One-line descriptive summary.
+City, Country
+[email](mailto:email) | [phone](tel:phone) | [handle](https://www.linkedin.com/in/handle/) | [username](https://github.com/username)
+
 ## WORK EXPERIENCE
-
-**ILI Digital**
-#### Senior Software Engineer / Frontend 2022 - 2023
-
+### ILI Digital, Senior Software Engineer / Frontend
+2022 - 2023
 **Project: BASF Battery Recycling Platform (with BMW)**
 - Achievement supported by the master records.
 ```
 
-Default section order after the name/tagline/contact block is **Education, Work Experience,
-Technical Skills, Certifications**. Add a separate personal/academic projects section only
-when explicitly requested and supported by real projects.
+Education uses `### Institution` followed by a plain date-range line. Dates are never
+wrapped in `*asterisks*`; the renderer rejects italic markup in styled sources.
 
-## Visual/formatting notes
+Section order after the name/summary/contact block is **Education, Work Experience,
+Technical Skills, Certifications**. Do not add a separate Summary section or a
+top-level work Projects section. The descriptive header summary is substantive
+summary content, not just a title/skill list; ATS review must identify it explicitly.
 
-- Clean horizontal rule under each section header.
-- Bold used for: name, section headers, role/company/project titles, skill category labels, certificate names.
-- Achievement and certification bullets use a consistent round bullet (•), not a hyphen, with
-  hanging indent. Markdown `- ` is list syntax only; exported bullets must render as •.
-- Dates right-aligned opposite the role/institution; employer above the role for work entries.
-- No separate "Summary" section — the one-line tagline under the name serves this purpose, keeping the resume to 1-2 pages.
-- Export only one plain ATS-friendly PDF from the source. Do not create a styled resume or
-  `-Styled.pdf` companion. No timelines, company dots, or decorative graphics.
-- Keep `work_timeline=False` in the shared PDF builder. Verify extracted text against the
-  source and check the actual page count. Recommend this PDF for ATS uploads; local
-  verification is not an employer ATS guarantee. Leave existing exports unchanged.
-- Preserve a single text column. The ATS rubric still treats a missing standalone Summary as absent;
-  the tagline is a headline, not a Summary section.
+## Typography and spacing
+
+- Font: Times (Times New Roman equivalent) throughout. **No italic text anywhere**, including
+  dates. Use bold only for the name, section headings, company/designation, project labels,
+  skill category labels, institution names and credential names.
+- Name 18 pt bold; section headings 11.5 pt bold uppercase with a thin black rule;
+  company/designation, dates, project labels, bullets, skills and summary 11 pt
+  (leading 13.5-14 pt); contact row 10 pt. Do not shrink below these sizes to fit pages.
+- Margins: 38 pt sides, 30 pt top/bottom. Spacing: 7 pt above each company, 1 pt between
+  company and project label, 2.5 pt after bullets, 9 pt above section headings.
+- Keep 1-2 pages and a single text column. Use the gray vertical work timeline with a dot
+  at each company and at each project after the first under a company. Avoid photos,
+  large logos, tables, floating text boxes, charts or decorative backgrounds.
+- Keep company/designation and its date on one line. If they cannot fit, the renderer
+  fails rather than wrapping; shorten nonessential text, never the employer or historical title.
+- Each company entry is kept together across page breaks.
+- Create **only one styled PDF**, named `Firstname-Lastname-Role-Resume-Styled.pdf`.
+  Never generate a plain/simple companion. Do not delete or rewrite unrelated existing
+  exports; update a current resume only when requested.
+- Use `scripts/build_styled_resume_pdf.py` for future exports. Legacy builders remain
+  available for old documents, but are not the future-format workflow.
 
 ## Required export verification (current and future resumes)
 
-Run these checks against the actual exported files, not just Markdown or a fixture. Record
-PASS, FAIL, or NOT VERIFIED in the application review/notes. Do not call an unchecked export
-"ATS verified" or promise compatibility with every proprietary ATS.
+Run checks against the actual exported PDF after every content/style revision. Record
+**PASS**, **FAIL**, or **NOT VERIFIED** in the application's existing review/notes.
+Tests alone are not evidence of an application-specific export.
 
-- Extract the PDF text and compare it with every source heading, contact value, project
-  description, bullet, skill, date, and credential. Whitespace may normalize; content must
-  not disappear, duplicate, or change order. Text must be selectable and the PDF unencrypted.
-- Confirm section order and employer -> designation/date -> project -> bullets associations
-  remain readable in extracted text. Standard headings and bold text are acceptable; Education
-  first and the omission of Summary are intentional, not parsing failures.
-- Verify email | phone | LinkedIn | GitHub remain together on one centered line within the
-  printable width, with location separate. Missing profiles are not invented. The shared
-  renderer rejects wrapped contact lines before replacing the output file.
-- Check no clipping, overlapping text, image-based content, rotated/hidden text, replacement
-  characters, control characters, or leftover Markdown/HTML syntax. Keep essential data in
-  the document body, not page headers, footers, floating shapes, or tables.
-- Verify body/project/skills text is 10-12 pt in a standard font. Contact/date text may be
-  9-10 pt if readable; a smaller bullet glyph alone does not mean the body text is undersized.
-  Do not shrink content below readable sizes to satisfy the page cap.
-- Confirm round bullets extract as U+2022 (•); project labels remain unbulleted; the first
-  description under every project is bulleted. Confirm hanging indents and date alignment
-  from the rendered layout or actual PDF coordinates.
-- Verify 1-2 pages. Check page breaks for orphaned company/designation/project labels.
-  A continued bullet list on the next page is not itself an ATS failure; avoid it where
-  practical without deleting content, changing claims, or silently shrinking fonts.
-- Confirm only one plain ATS-friendly PDF is generated, with no styled companion, timeline,
-  company dots, or decorative graphics. Use this PDF for ATS uploads unless the portal
-  requests another format.
-- Re-run `python -m unittest discover -s scripts -p test_resume_pdf.py` after renderer/style
-  changes, then repeat actual-export checks. Passing fixture tests alone is not evidence
-  that a newly tailored resume fits or parses.
+- Compare all extracted visible text to the source in reading order: name, summary,
+  contact labels, headings, dates, projects, bullets, skills and credentials. Ignore
+  source Markdown syntax and icon decoration (including small profile-badge lettering),
+  not missing or duplicated resume content.
+  Separately compare every PDF link annotation to the full source contact target.
+- Verify selectable, unencrypted text; no image-based essential content, clipping,
+  overlap, rotated/hidden text, replacement/control characters, or leftover syntax.
+- Verify one centered, unwrapped contact row with short labels (email, number, bare
+  LinkedIn handle, bare GitHub username; no `https://`/`www.`/domain prefixes) and icons;
+  email/phone/profile targets must match master records and use the correct schemes.
+  All essential content stays in the body, not page headers/footers.
+- Verify a 1-2-line descriptive summary directly under the name, Times fonts, no italic
+  fonts/spans, the sizes above, consistent spacing and page margins.
+- Verify Education -> Work Experience -> Technical Skills -> Certifications order,
+  no GPA/CGPA, each company/designation on one line with its plain date on that same line,
+  no "Remote" in dates, and no extra gap between company and project label.
+- Verify round bullets extract as U+2022, project labels have no marker, first project
+  descriptions are bullets, and hanging indents/date alignment match the layout.
+- Verify 1-2 pages and the actual bullet lengths. Check page breaks; do not delete
+  claims or shrink fonts silently to meet the page cap.
+- Verify only the styled PDF was generated, with no new plain companion. Small contact
+  icons and a subtle timeline are intentional, not automatic formatting failures.
+- Run `python -m unittest discover -s scripts -p test_resume_pdf.py` after renderer changes,
+  then repeat actual-export checks.
+
+Short labels/icons may be less discoverable to some ATS parsers than visible full URLs.
+Report parsing risks separately from the heuristic score. Local verification is not
+employer ATS certification; do not promise universal compatibility.

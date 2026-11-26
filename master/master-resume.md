@@ -6,7 +6,7 @@
 
 Lahore, Pakistan
 
-adeelmuhammad146@gmail.com | +92 307 4377962 | linkedin.com/in/adeel-reactjs-developer/ | github.com/adeel146
+adeelmuhammad146@gmail.com | +92 307 4377962 | linkedin.com/in/adeel-software-engineer/ | github.com/adeel146
 
 </div>
 

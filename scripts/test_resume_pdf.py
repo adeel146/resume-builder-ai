@@ -7,11 +7,205 @@ import unittest
 from pypdf import PdfReader
 from reportlab.platypus import PageBreak, Paragraph
 
-from build_deel_resume_pdf import EntryHeading, STYLES, build, make_story
+from build_deel_resume_pdf import ContactLinks, EntryHeading, LimitedParagraph, STYLES, build, make_story
 from build_frontend_resume_pdf import FRONTEND_STYLES
+from build_styled_resume_pdf import STYLED_STYLES, build_styled
 
 
 class ResumePdfTests(unittest.TestCase):
+    styled_source = (
+        "# CANDIDATE\n"
+        "Senior Full Stack Engineer delivering AI integrations with AEM, .NET and React.js.\n"
+        "Lahore, Pakistan | [candidate@example.com](mailto:candidate@example.com) | [+92 307 4377962](tel:+923074377962) | "
+        "[candidate](https://www.linkedin.com/in/candidate/) | [candidate-dev](https://github.com/candidate-dev)\n"
+        "## EDUCATION\n### University\nSep 2017 - Jul 2021\nBS Information Technology\n"
+        "## WORK EXPERIENCE\n### Example Company, Senior Software Engineer\n"
+        "March 2024 - Present\n"
+        "**Project: Example**\n- Built React applications and .NET APIs.\n"
+        "**Project: Second**\n- Built dashboards.\n"
+        "## TECHNICAL SKILLS\n**Web:** React.js, .NET, AEM\n"
+    )
+
+    def test_styled_export_has_one_combined_heading_and_four_clickable_contacts(self):
+        with TemporaryDirectory() as directory:
+            source = Path(directory) / "resume.md"
+            output = Path(directory) / "resume-Styled.pdf"
+            source.write_text(self.styled_source, encoding="utf-8")
+            build_styled(source, output)
+            self.assertEqual(sorted(path.name for path in Path(directory).glob("*.pdf")), [output.name])
+            pdf = PdfReader(output)
+            self.assertFalse(pdf.is_encrypted)
+            self.assertEqual(len(pdf.pages), 1)
+            page = pdf.pages[0]
+            text = page.extract_text()
+            self.assertIn("Example Company, Senior Software Engineer", text)
+            self.assertIn("Senior Full Stack Engineer delivering AI integrations", text)
+            self.assertIn("Sep 2017 - Jul 2021", text)
+            self.assertNotIn("CGPA", text)
+            self.assertNotIn("mailto:", text)
+            self.assertNotIn("https://", text)
+            self.assertNotIn("Remote", text)
+            targets = [annotation.get_object()["/A"]["/URI"] for annotation in page["/Annots"]]
+            self.assertEqual(targets, [
+                "mailto:candidate@example.com", "tel:+923074377962",
+                "https://www.linkedin.com/in/candidate/", "https://github.com/candidate-dev",
+            ])
+            rects = [annotation.get_object()["/Rect"] for annotation in page["/Annots"]]
+            self.assertEqual(len({float(rect[1]) for rect in rects}), 1)
+            self.assertTrue(all(44 <= rect[0] < rect[2] <= 568 for rect in rects))
+            fonts = {
+                font.get_object()["/BaseFont"]
+                for font in page["/Resources"]["/Font"].values()
+            }
+            self.assertFalse(any("Italic" in name or "Oblique" in name for name in fonts))
+            runs = []
+
+            def visit(value, cm, tm, font, size):
+                if value.strip():
+                    x = tm[4]*cm[0]+tm[5]*cm[2]+cm[4]
+                    y = tm[4]*cm[1]+tm[5]*cm[3]+cm[5]
+                    runs.append((value.strip(), x, y, size))
+
+            page.extract_text(visitor_text=visit)
+            contacts = [
+                run for run in runs
+                if run[0] in (
+                    "Lahore, Pakistan", "candidate@example.com", "+92 307 4377962",
+                    "candidate", "candidate-dev",
+                )
+            ]
+            self.assertEqual(len(contacts), 5)
+            self.assertEqual(contacts[0][0], "Lahore, Pakistan")
+            self.assertAlmostEqual((contacts[0][1] - 14 + float(rects[-1][2])) / 2, 306, places=2)
+            self.assertEqual(len({run[2] for run in contacts}), 1)
+            heading = next(run for run in runs if run[0] == "Example Company, Senior Software Engineer")
+            date = next(run for run in runs if run[0] == "March 2024 - Present")
+            self.assertEqual(heading[2], date[2])
+            self.assertGreater(date[1], 400)
+            self.assertEqual(heading[3], 11)
+            self.assertEqual(date[3], 11)
+
+    def test_styled_story_preserves_summary_company_project_and_bullet_associations(self):
+        story = make_story(self.styled_source, styles=STYLED_STYLES, align_entry_dates=True, styled_resume=True)
+        summary = next(item for item in story if isinstance(item, LimitedParagraph) and item.max_lines == 2)
+        summary.wrap(524, 720)
+        heading = next(item for item in story if getattr(item, "is_company_heading", False))
+        heading.wrap(524, 720)
+        self.assertTrue(heading.getKeepWithNext())
+        self.assertFalse(heading.stacked)
+        self.assertEqual(len(heading.heading.blPara.lines), 1)
+        contact = next(item for item in story if isinstance(item, ContactLinks))
+        self.assertEqual([kind for kind, _, _ in contact.links], ["location", "mailto", "tel", "linkedin", "github"])
+        project = next(item for item in story if isinstance(item, Paragraph) and item.getPlainText() == "Project: Example")
+        second = next(item for item in story if isinstance(item, Paragraph) and item.getPlainText() == "Project: Second")
+        bullet = story[story.index(project) + 1]
+        self.assertIsNone(project.bulletText)
+        self.assertFalse(project.is_timeline_dot)
+        self.assertTrue(second.is_timeline_dot)
+        self.assertEqual(bullet.bulletText, "\u2022")
+        self.assertEqual(bullet.style.leftIndent, 14)
+        self.assertEqual(bullet.style.fontSize, 11)
+        for style in STYLED_STYLES.values():
+            self.assertNotIn("Oblique", style.fontName)
+            self.assertNotIn("Italic", style.fontName)
+
+    def test_styled_rejects_gpa_long_headings_and_long_summary_without_overwriting(self):
+        with TemporaryDirectory() as directory:
+            source = Path(directory) / "resume.md"
+            output = Path(directory) / "resume-Styled.pdf"
+            source.write_text(self.styled_source, encoding="utf-8")
+            build_styled(source, output)
+            previous = output.read_bytes()
+            cases = (
+                (self.styled_source.replace("BS Information Technology", "BS Information Technology | CGPA: 2.8/4"), "Omit GPA/CGPA"),
+                (self.styled_source.replace("Example Company, Senior Software Engineer", "Very Long Company " * 20 + ", Engineer"), "Company/designation heading"),
+                (self.styled_source.replace("Senior Full Stack Engineer delivering AI integrations with AEM, .NET and React.js.", "Descriptive summary " * 30), "Header summary"),
+                (self.styled_source.replace("[candidate@example.com]", "[" + "label " * 30 + "]"), "short form"),
+                (self.styled_source.replace("Built dashboards.", "Built *dashboards*."), "Italic markup"),
+            )
+            for content, error in cases:
+                with self.subTest(error=error):
+                    source.write_text(content, encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, error):
+                        build_styled(source, output)
+                    self.assertEqual(output.read_bytes(), previous)
+
+    def test_styled_requires_filename_and_structured_header(self):
+        with TemporaryDirectory() as directory:
+            source = Path(directory) / "resume.md"
+            source.write_text(self.styled_source, encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "ending in '-Styled.pdf'"):
+                build_styled(source, Path(directory) / "resume.pdf")
+            source.write_text("# Candidate\n## EDUCATION\nBSc", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Styled header requires"):
+                build_styled(source, Path(directory) / "resume-Styled.pdf")
+            source.write_text("", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "nonempty '# Name'"):
+                build_styled(source, Path(directory) / "resume-Styled.pdf")
+
+    def test_styled_rejects_legacy_work_headings_and_invalid_dates(self):
+        for content in (
+            self.styled_source.replace("### Example Company, Senior Software Engineer", "#### Engineer 2024 - Present"),
+            self.styled_source.replace("### Example Company, Senior Software Engineer", "### Engineer"),
+            self.styled_source.replace("March 2024 - Present", "Invalid dates"),
+            self.styled_source.replace("March 2024 - Present", "March 2024 - Present | Remote"),
+            self.styled_source.replace("March 2024 - Present", "*March 2024 - Present*"),
+        ):
+            with self.subTest(content=content), self.assertRaises(ValueError):
+                make_story(content, styles=STYLED_STYLES, styled_resume=True)
+
+    def test_styled_keeps_a_work_entry_together_across_page_break(self):
+        with TemporaryDirectory() as directory:
+            source = Path(directory) / "resume.md"
+            output = Path(directory) / "resume-Styled.pdf"
+            content = self.styled_source.replace(
+                "## WORK EXPERIENCE",
+                "Extra education detail.\n" * 40 + "## WORK EXPERIENCE",
+            ).replace(
+                "- Built React applications and .NET APIs.",
+                "- Built React applications and .NET APIs.\n" * 5,
+            )
+            source.write_text(content, encoding="utf-8")
+            build_styled(source, output)
+            pages = PdfReader(output).pages
+            self.assertEqual(len(pages), 2)
+            self.assertNotIn("Example Company", pages[0].extract_text())
+            self.assertIn("Example Company, Senior Software Engineer", pages[1].extract_text())
+            self.assertEqual(pages[1].extract_text().count("Built React applications"), 5)
+
+    def test_styled_contact_targets_are_valid_unique_and_ordered(self):
+        valid = "[candidate@example.com](mailto:candidate@example.com) | [+92 307 4377962](tel:+923074377962)"
+        self.assertEqual(len(ContactLinks(valid, STYLED_STYLES["contact"]).links), 2)
+        full = (
+            valid + " | [candidate](https://www.linkedin.com/in/candidate/)"
+            " | [candidate-dev](https://github.com/candidate-dev)"
+        )
+        self.assertEqual(len(ContactLinks(full, STYLED_STYLES["contact"]).links), 4)
+        located = ContactLinks("Lahore, Pakistan | " + full, STYLED_STYLES["contact"])
+        self.assertEqual([link[0] for link in located.links][:2], ["location", "mailto"])
+        for invalid in (
+            "Lahore | " + full,
+            "Lahore, Pakistan | Karachi, Pakistan | " + full,
+            full + " | Lahore, Pakistan",
+            "Lahore, Pakistan | " + full.replace(valid + " | ", ""),
+            valid + " | [x](javascript:alert)",
+            valid + " | [candidate](https://example.com/in/candidate)",
+            valid + " | [candidate](https://www.linkedin.com/in/other/)",
+            valid + " | [www.linkedin.com/in/candidate](https://www.linkedin.com/in/candidate/)",
+            valid + " | [candidate](https://www.linkedin.com/company/candidate/)",
+            valid + " | [github.com/candidate-dev](https://github.com/candidate-dev)",
+            valid + " | [candidate-dev](https://github.com/candidate-dev/repo)",
+            valid + " | [github](https://github.com)",
+            valid + " | [another@example.com](mailto:another@example.com)",
+            valid.replace("+92 307 4377962", "+92 000 0000000"),
+            valid.replace("tel:+923074377962", "tel:invalid"),
+            valid.replace("mailto:candidate@example.com", "mailto:invalid"),
+            "[+92 307 4377962](tel:+923074377962) | [candidate@example.com](mailto:candidate@example.com)",
+            "candidate@example.com | +92 307 4377962",
+        ):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                ContactLinks(invalid, STYLED_STYLES["contact"])
+
     def test_contact_details_fit_one_centered_line(self):
         contact = (
             "adeelmuhammad146@gmail.com | +92 307 4377962 | "
