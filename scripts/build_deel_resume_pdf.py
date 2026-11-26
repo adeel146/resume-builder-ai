@@ -17,8 +17,11 @@ from reportlab.platypus import (
     SimpleDocTemplate,
     Spacer,
 )
-from reportlab.pdfbase.pdfmetrics import stringWidth
+from reportlab.pdfbase.pdfmetrics import registerFont, stringWidth
+from reportlab.pdfbase.ttfonts import TTFont
 
+
+registerFont(TTFont("ResumeBullet", "Vera.ttf"))
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_PATH = ROOT / "jobs" / "deel" / "targeted-resume.md"
@@ -55,14 +58,28 @@ STYLES = {
         "project", parent=BODY, fontName="Helvetica-Bold", spaceBefore=4,
         keepWithNext=True,
     ),
+    "employer": ParagraphStyle(
+        "employer", parent=BODY, keepWithNext=True,
+    ),
     "date": ParagraphStyle(
         "date", parent=BODY, fontName="Helvetica-Oblique", keepWithNext=True,
     ),
     "bullet": ParagraphStyle(
-        "bullet", parent=BODY, leftIndent=10, firstLineIndent=0,
-        bulletIndent=0,
+        "bullet", parent=BODY, leftIndent=14, firstLineIndent=0,
+        bulletIndent=4, bulletMarker="\u2022", bulletFontName="ResumeBullet",
+        bulletFontSize=8,
     ),
 }
+
+DATE_TOKEN = (
+    r"(?:(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|"
+    r"Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|"
+    r"Nov(?:ember)?|Dec(?:ember)?)\s+)?(?:19|20)\d{2}"
+)
+ENTRY_DATE_PATTERN = re.compile(
+    rf"\s+({DATE_TOKEN} [-\u2013] (?:Present|Current|{DATE_TOKEN}))$",
+    re.IGNORECASE,
+)
 
 
 def inline(text):
@@ -114,6 +131,65 @@ class EntryHeading(Flowable):
         )
 
 
+class ResumeDocTemplate(SimpleDocTemplate):
+    """Validate contact layout and draw an optional work-history timeline."""
+
+    def __init__(self, *args, work_timeline=False, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.work_timeline = work_timeline
+        self._in_work_experience = False
+        self._timeline_top = None
+        self._timeline_bottom = None
+        self._company_dots = []
+
+    def afterFlowable(self, flowable):
+        if (
+            getattr(flowable, "is_contact_line", False)
+            and len(flowable.blPara.lines) > 1
+        ):
+            raise ValueError(
+                "Contact line wraps across multiple lines. Shorten visible profile URLs "
+                "or adjust readable contact styling before exporting."
+            )
+        if not self.work_timeline:
+            return
+        section = getattr(flowable, "resume_section", None)
+        if section is not None:
+            self._in_work_experience = section.upper() in {
+                "WORK EXPERIENCE", "PROFESSIONAL EXPERIENCE", "EXPERIENCE",
+            }
+            return
+        if not self._in_work_experience or not isinstance(flowable, (Paragraph, EntryHeading)):
+            return
+
+        # Frame._y is the post-layout cursor, including this flowable's trailing space.
+        bottom = self.frame._y + flowable.getSpaceAfter()
+        top = bottom + flowable.height
+        company = getattr(flowable, "is_company_heading", False)
+        if company:
+            center = top - flowable.style.fontSize * 0.65
+            self._company_dots.append(center)
+        if self._timeline_top is None:
+            self._timeline_top = center if company else top
+        self._timeline_bottom = bottom
+
+    def afterPage(self):
+        if self.work_timeline and self._timeline_top is not None:
+            canvas = self.canv
+            x = self.leftMargin - 6
+            canvas.saveState()
+            canvas.setStrokeColor(colors.HexColor("#A0A0A0"))
+            canvas.setLineWidth(0.6)
+            canvas.line(x, self._timeline_bottom, x, self._timeline_top)
+            canvas.setFillColor(colors.HexColor("#666666"))
+            for center in self._company_dots:
+                canvas.circle(x, center, 2.6, stroke=0, fill=1)
+            canvas.restoreState()
+        self._timeline_top = None
+        self._timeline_bottom = None
+        self._company_dots = []
+
+
 def make_story(source, styles=None, align_entry_dates=False):
     styles = STYLES if styles is None else styles
     story = []
@@ -123,6 +199,16 @@ def make_story(source, styles=None, align_entry_dates=False):
     while index < len(lines):
         line = lines[index]
         index += 1
+        company_first = (
+            not in_header and line.startswith("**") and not line.startswith("**Project:")
+            and index < len(lines) and lines[index].startswith("#### ")
+            and ENTRY_DATE_PATTERN.search(lines[index][5:]) is not None
+        )
+        if company_first:
+            story.append(Paragraph(inline(line), styles["role"]))
+            story[-1].is_company_heading = True
+            line = lines[index]
+            index += 1
         if line == "<!-- page-break -->":
             story.append(PageBreak())
         elif line.startswith("# "):
@@ -130,6 +216,7 @@ def make_story(source, styles=None, align_entry_dates=False):
         elif line.startswith("## "):
             in_header = False
             story.append(Paragraph(inline(line[3:]), styles["section"]))
+            story[-1].resume_section = line[3:]
             rule = HRFlowable(
                 width="100%", thickness=0.6, color=colors.HexColor("#333333"),
                 spaceAfter=4,
@@ -147,7 +234,30 @@ def make_story(source, styles=None, align_entry_dates=False):
             else:
                 story.append(Paragraph(inline(line[4:]), styles["role"]))
         elif line.startswith("#### "):
-            story.append(Paragraph(inline(line[5:]), styles["project"]))
+            heading = line[5:]
+            date_match = ENTRY_DATE_PATTERN.search(heading)
+            if date_match:
+                if align_entry_dates:
+                    story.append(EntryHeading(
+                        heading[:date_match.start()], date_match.group(1), styles,
+                    ))
+                else:
+                    story.append(Paragraph(inline(heading), styles["role"]))
+                if company_first:
+                    story[-1].spaceBefore = 0
+                elif index < len(lines) and not lines[index].startswith(
+                    ("#", "-", "<", "**Project:")
+                ):
+                    story.append(Paragraph(inline(lines[index]), styles["employer"]))
+                    story[-1].is_company_heading = True
+                    index += 1
+            else:
+                story.append(Paragraph(inline(heading), styles["project"]))
+        elif line.startswith(("**Project:", "- **Project:")):
+            label = line[2:] if line.startswith("- ") else line
+            story.append(Paragraph(
+                inline(label), styles["project"],
+            ))
         elif line.startswith("- "):
             story.append(Paragraph(
                 inline(line[2:]), styles["bullet"],
@@ -156,6 +266,9 @@ def make_story(source, styles=None, align_entry_dates=False):
         elif in_header:
             style = "tagline" if line.startswith("**") else "contact"
             story.append(Paragraph(inline(line), styles[style]))
+            story[-1].is_contact_line = style == "contact" and (
+                "@" in line or "linkedin.com/" in line.lower() or "github.com/" in line.lower()
+            )
         else:
             style = "date" if line.startswith("*") and not line.startswith("**") else "body"
             story.append(Paragraph(inline(line), styles[style]))
@@ -169,14 +282,16 @@ def build(
     title="Muhammad Adeel - Senior Frontend Engineer - Deel",
     styles=None,
     align_entry_dates=False,
+    work_timeline=False,
 ):
     source = source_path.read_text(encoding="utf-8")
     buffer = BytesIO()
-    doc = SimpleDocTemplate(
+    doc = ResumeDocTemplate(
         buffer, pagesize=LETTER, leftMargin=38, rightMargin=38,
         topMargin=30, bottomMargin=30,
         title=title,
         author="Muhammad Adeel",
+        work_timeline=work_timeline,
     )
     doc.build(make_story(source, styles=styles, align_entry_dates=align_entry_dates))
     if not 1 <= doc.page <= 2:

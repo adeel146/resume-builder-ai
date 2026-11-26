@@ -4,7 +4,9 @@
 
 **Senior Software Engineer | React, Next.js, TypeScript, C#/.NET, REST APIs & Cloud**
 
-📧 adeelmuhammad146@gmail.com &nbsp;|&nbsp; 📱 +92 307 4377962 &nbsp;|&nbsp; 💻 [GitHub](https://github.com/adeel146) &nbsp;|&nbsp; 🔗 [LinkedIn](https://www.linkedin.com/in/adeel-reactjs-developer/) &nbsp;|&nbsp; 📍 Lahore, Pakistan
+Lahore, Pakistan
+
+adeelmuhammad146@gmail.com | +92 307 4377962 | linkedin.com/in/adeel-reactjs-developer/ | github.com/adeel146
 
 </div>
 
@@ -12,15 +14,16 @@
 
 ## EDUCATION
 
-**University of the Punjab New Quaid-i-Azam Campus, Lahore** &nbsp;&nbsp;&nbsp;&nbsp; *Sep 2018 - Jul 2021*  
+**University of the Punjab New Quaid-i-Azam Campus, Lahore** &nbsp;&nbsp;&nbsp;&nbsp; *Sep 2017 - Jul 2021*  
 Institute of Business and Information Technology (IBIT), Lahore  
-BS in Information Technology
+BS in Information Technology | CGPA: 2.8/4
 
 ---
 
 ## WORK EXPERIENCE
 
-### Senior Software Engineer, Lumovy Technology Solutions (Client: Microsoft) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *March 2024 – Present | Remote*
+**Lumovy Technology Solutions (Client: Microsoft)** | Remote
+#### Senior Software Engineer March 2024 - Present
 
 **Project: Microsoft.com Website (Surface Laptop & AEM/WCAG Accessibility)**
 
@@ -51,7 +54,8 @@ BS in Information Technology
 - Built a Playwright E2E test suite using the Page Object Model with mocked authentication, covering complete BYOC and Start New Project user flows; stood up an AI-assisted agent to auto-generate unit tests, accelerating regression coverage by ~40%.
 - Adopted GitHub Copilot-powered Component Governance agents to auto-detect and patch dependency vulnerabilities via automated pull requests, reducing manual security-triage effort.
 
-### Senior Software Engineer, Graffitecs Solutions &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *2023 – 2024*
+**Graffitecs Solutions**
+#### Senior Software Engineer 2023 - 2024
 
 **Project: Community Facilities Planning Calculator (CFPC)**
 
@@ -76,9 +80,14 @@ BS in Information Technology
 
 **Project: Three60 (Three60.pm)**
 
-- Served as Project Leader for a team of 4, owning the full project lifecycle from planning through execution and delivery.
-- Led frontend development with ReactJS, building 20+ interactive, responsive components forming the core of the application, and implemented rigorous testing (Jest/RTL) achieving 90%+ coverage on core components.
+- Delivered a centralized project-management platform adopted across 3 organizations, leading a team of 4 through planning, execution, and delivery.
+- Led ReactJS frontend development of approximately 50 interactive, responsive components and achieved 90%+ test coverage on core components with Jest and React Testing Library.
 - Built .NET (ASP.NET Core Web API) REST API endpoints for core application data flows, enabling real-time updates across the platform.
+- Replaced scattered Excel records with centralized task/bug tracking and structured workflows, achieving 100% bug traceability and helping prevent overlooked, lost, or duplicate entries.
+- Implemented project creation and editing, task assignment and status updates, Kanban boards, deadlines, priorities, notifications, and file attachments.
+- Reduced manual reporting and status requests with graphical dashboards showing project completion, outstanding work, and planned-versus-actual timelines, with delivery history supporting project-manager estimates.
+- Enabled developers to attach pull requests to tickets and search, filter, sort, and paginate task/bug records by project, status, and ownership.
+- Implemented authentication and role-based permissions for developers, QA engineers, project managers, team leads, and business stakeholders across the participating organizations.
 
 **Additional responsibilities across projects**
 
@@ -87,15 +96,22 @@ BS in Information Technology
 - Optimized applications for performance across devices and browsers, implementing state management with Redux, reducing render/re-render overhead by ~25%.
 - Developed and consumed 15+ .NET (ASP.NET Core Web API) REST API endpoints across projects to support frontend data requirements and third-party integrations.
 - Collaborated with designers, back-end developers, and product managers; led and participated in code reviews for own and other teams' code, reviewing 20+ pull requests per month.
-- Mentored and supported 3 team members, and created, maintained, and reviewed technical documentation.
+- Supported 3 engineers (two junior, one senior) with React/component architecture, integration debugging, pull-request reviews, onboarding, workflow/API documentation, unit-test execution, and breaking requirements into implementation tasks.
 
-### Senior Software Engineer / Frontend, ILI Digital &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *2022 – 2023*
+**ILI Digital**
+#### Senior Software Engineer / Frontend 2022 - 2023
 
 **Project: BASF Battery Recycling Platform (with BMW)**
 
-- Served as frontend ReactJS developer on the joint BMW–BASF Battery Recycling project, developing 10+ web pages and resolving technical issues to optimize the recycling order process.
+- Resolved multi-step battery-recycling workflow bugs and improved order-status visibility by developing 10+ ReactJS pages with reusable dashboard and table components for BMW Dealers, BASF Logistics, and BMW OEM.
 - Built .NET (ASP.NET Core Web API) REST API endpoints integrating BMW Dealer, BASF Logistics, and BMW OEM systems, enabling end-to-end data exchange across all 3 stakeholder roles.
 - Covering BMW Dealer, BASF Logistics, and BMW OEM roles, streamlined and fully automated the recycling process, eliminating manual work (100% automation) and cutting average order-processing time by ~70%.
+- Enabled dealer collection requests and scheduling, logistics transportation assignments and packaging orders, and OEM process monitoring through role-specific dashboards showing order details, workflow status, and outstanding actions through completion.
+- Implemented frontend authentication, authorization, role management, cookie-based sessions, credential-enabled API requests, and centralized unauthorized-session handling to support role-appropriate access and actions.
+- Integrated backend REST APIs through Axios and reusable, layered service modules for order management, logistics coordination, and user-account operations, separating API communication from UI components.
+- Supported localized dashboards with i18next and reusable React Bootstrap and SCSS UI components.
+- Added BASF form validation with Formik and Yup to reject invalid input, alongside input-sanitization safeguards.
+- Developed more than 100 React component unit test cases to detect defects earlier.
 
 **Project: mcyclo — Styrodur® Take-Back & Recycling System**
 
@@ -109,7 +125,8 @@ BS in Information Technology
 - Tested code using Jest and React Testing Library, implementing unit and integration tests; optimized applications for speed and scalability, reducing page-load time by ~25%.
 - Performed code reviews, troubleshot and debugged issues, and wrote technical documentation.
 
-### Software Engineer / Frontend Developer, Nextbridge (Pvt) Ltd &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *2021 – 2022*
+**Nextbridge (Pvt) Ltd**
+#### Software Engineer / Frontend Developer 2021 - 2022
 
 - Maintained existing React systems, fixing 50+ bugs and ensuring compliance with new regulatory standards.
 - Designed and developed 15+ new custom ReactJS components to meet project requirements.
@@ -123,6 +140,8 @@ BS in Information Technology
 ## TECHNICAL SKILLS
 
 **Frontend:** React.js, Next.js, TypeScript, JavaScript, LIT Framework, Redux, Storybook, Jest, React Testing Library, Tailwind CSS, Material UI, Ant Design, Chakra UI, Styled Components, HTML5, CSS, responsive UI development, component architecture, cross-browser and cross-platform compatibility
+
+**Additional BASF frontend tools:** Axios, React Bootstrap, SCSS, Formik, Yup, i18next; cookie-based sessions, credential-enabled API requests, role-aware UI, unauthorized-session handling
 
 **Accessibility & Content Platforms:** WCAG accessibility (dark mode, keyboard navigation, low-vision users, NVDA screen readers), Adobe Experience Manager (AEM) component development, SEO and server-side rendering (SSR) optimization
 
@@ -138,7 +157,7 @@ BS in Information Technology
 
 ---
 
-## CERTIFICATES
+## CERTIFICATIONS
 
 - **Microsoft Certified: Azure Fundamentals (AZ-900)** (Microsoft) — Earned November 2, 2026
   - [Verify credential](https://learn.microsoft.com/api/credentials/share/en-us/MuhammadAdeel-8924/D21F9CADE86FDA5D?sharingId=AFA929B43C58C8CC)

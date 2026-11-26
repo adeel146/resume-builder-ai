@@ -156,14 +156,26 @@ endpoints across projects to support frontend data requirements.
 
 ### Project: Three60 (Three60.pm)
 
-- Served as Project Leader for a team of 4, owning the full project lifecycle from planning
-  through execution and delivery. `[Full-Stack]`
-- Led frontend development with ReactJS, building 20+ interactive, responsive components
+- Delivered a centralized project-management platform adopted across 3 organizations, leading
+  a team of 4 through planning, execution, and delivery. `[Full-Stack]`
+- Led frontend development with ReactJS, building approximately 50 interactive, responsive components
   forming the core of the application. `[Frontend]`
 - Built .NET (ASP.NET Core Web API) REST API endpoints for core application data flows,
   enabling real-time updates across the platform. `[Backend]`
-- Implemented rigorous testing (Jest/RTL), achieving 90%+ test coverage on core components, to
-  ensure a seamless user experience. `[Frontend]`
+- Achieved 90%+ test coverage on core components with Jest and React Testing Library. `[Frontend]`
+- Replaced scattered Excel records with centralized task/bug tracking and structured workflows,
+  achieving 100% bug traceability and helping prevent overlooked, lost, or duplicate entries.
+  `[Frontend]`
+- Implemented project creation and editing, task assignment and status updates, Kanban boards,
+  deadlines, priorities, notifications, and file attachments. `[Frontend]`
+- Reduced manual reporting and status requests with graphical dashboards showing project
+  completion, outstanding work, and planned-versus-actual timelines; delivery history supported
+  project-manager estimates. `[Frontend]`
+- Enabled developers to attach pull requests directly to tickets and search, filter, sort, and
+  paginate task/bug records by project, status, and ownership. `[Frontend]`
+- Implemented authentication and role-based permissions for developers, QA engineers, project
+  managers, team leads, and business stakeholders across the participating organizations.
+  `[Frontend]`
 
 ### Cross-project responsibilities (Graffitecs)
 
@@ -181,7 +193,9 @@ endpoints across projects to support frontend data requirements.
 - Collaborated with designers, back-end developers, and product managers. `[Frontend]`
 - Led and participated in code reviews for own and other teams' code, reviewing 20+ pull
   requests per month. `[Frontend]`
-- Mentored and supported 3 team members. `[Frontend]`
+- Supported 3 engineers (two junior, one senior) with React/component architecture, integration
+  debugging, pull-request reviews, onboarding, workflow/API documentation, unit-test execution,
+  and breaking requirements into implementation tasks. `[Frontend]`
 - Created, maintained, and reviewed technical documentation. `[Frontend]`
 
 ---
@@ -194,16 +208,29 @@ projects.
 
 ### Project: BASF Battery Recycling Platform (with BMW)
 
-- Served as frontend ReactJS developer on the joint BMW–BASF Battery Recycling project,
-  developing 10+ web pages for the recycling order process. `[Frontend]`
-- Resolved technical issues to optimize the recycling order process across BMW Dealer, BASF
-  Logistics, and BMW OEM roles. `[Frontend]`
+- Resolved multi-step battery-recycling workflow bugs and improved order-status visibility by
+  developing 10+ ReactJS pages with reusable dashboard and table components for BMW Dealers,
+  BASF Logistics, and BMW OEM. `[Frontend]`
 - Built .NET (ASP.NET Core Web API) REST API endpoints integrating BMW Dealer, BASF Logistics,
   and BMW OEM systems, enabling end-to-end data exchange across all 3 stakeholder roles.
   `[Backend]`
 - Streamlined and fully automated the recycling process across all three roles, eliminating
   manual work (**100% automation**, up from fully manual) and cutting average order-processing
   time by **~70%**. `[Frontend]`
+- Enabled dealer collection requests and scheduling, logistics transportation assignments and
+  packaging orders, and OEM process monitoring through role-specific dashboards showing order
+  details, workflow status, and outstanding actions through completion. `[Frontend]`
+- Implemented frontend authentication, authorization, role management, cookie-based sessions,
+  credential-enabled API requests, and centralized unauthorized-session handling to support
+  role-appropriate access and actions. `[Frontend]`
+- Integrated backend REST APIs through Axios and reusable, layered service modules for order
+  management, logistics coordination, and user-account operations, separating API communication
+  from UI components. `[Frontend]`
+- Supported localized dashboards with i18next and reusable React Bootstrap and SCSS UI
+  components. `[Frontend]`
+- Added BASF form validation with Formik and Yup to reject invalid input, alongside
+  input-sanitization safeguards. `[Frontend]`
+- Developed more than 100 React component unit test cases to detect defects earlier. `[Frontend]`
 
 ### Project: mcyclo — Styrodur® Take-Back & Recycling System
 
@@ -257,6 +284,11 @@ Primarily a frontend role, with genuine AWS/serverless backend exposure.
 
 ## Notes / Known Gaps
 
+- Three60 and BASF frontend details were supplied by the user on November 18, 2026. The updated
+  Three60 estimate of approximately 50 components supersedes the earlier 20+ count.
+- The user reported BASF input-sanitization safeguards but did not specify the mechanism.
+  Formik and Yup support form handling/validation; do not describe them alone as XSS prevention
+  or invent a sanitizer or server-side authorization implementation.
 - Graffitecs and ILI Digital backend work is .NET (ASP.NET Core Web API)-based (REST API
   endpoints supporting their respective frontend applications), with additional architecture
   experience confirmed above and GraphQL/MongoDB use at Graffitecs. Nextbridge backend work

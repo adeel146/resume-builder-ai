@@ -51,13 +51,15 @@
 - Resleeve AI: 4 key AI-driven design features shipped; .NET (ASP.NET Core Web API) layer handled 1,000+ design requests; design-iteration time cut ~25%. `[Frontend]`/`[Backend]` — Added
 - The Gate: workflow system adopted by 50+ internal users across 10+ departments; manual approval effort cut ~40%. `[Frontend]`/`[Backend]` — Added
 - The Gate: built a custom workflow builder supporting 20+ unique admin-configured workflow templates. `[Full-Stack]` — Verified
-- Three60: led a team of 4; built 20+ interactive React components; 90%+ test coverage on core components. `[Frontend]`/`[Full-Stack]` — Added
+- Three60: led a team of 4; approximately 50 interactive React components; 90%+ test coverage on core components. `[Frontend]`/`[Full-Stack]` — User-provided update November 18, 2026; approximately 50 replaces the earlier 20+ count; not independently measured here.
+- Three60: platform adopted across 3 organizations; centralized task/bug tracking achieved 100% bug traceability. `[Frontend]`/`[Full-Stack]` — User-provided November 18, 2026; not independently measured here.
 - Cross-project: 30+ reusable components built (cutting new-feature dev time ~20%); 15+ .NET (ASP.NET Core Web API) REST API endpoints built/consumed; 20+ PRs reviewed/month; mentored 3 team members. `[Frontend]`/`[Backend]` — Added
 
 ### ILI Digital — 2022–2023
 
 - BASF Battery Recycling Platform (with BMW): Streamlined and fully automated the vehicle-battery recycling order process spanning BMW Dealer, BASF Logistics, and BMW OEM roles — 100% automation, eliminating manual work. `[Frontend]` — Verified
 - BASF Battery Recycling: developed 10+ web pages; .NET (ASP.NET Core Web API) layer integrated all 3 stakeholder roles; order-processing time cut ~70%. `[Frontend]`/`[Backend]` — Added
+- BASF Battery Recycling: developed more than 100 React component unit test cases for earlier defect detection. `[Frontend]` — User-provided November 18, 2026; not independently measured here.
 - mcyclo: supported 50+ partner collection points across Germany; .NET (ASP.NET Core Web API) layer processed 500+ take-back requests. `[Frontend]`/`[Backend]` — Added
 - Cross-project: integrated/built 10+ RESTful (.NET) endpoints; page-load time reduced ~25%. `[Frontend]`/`[Backend]` — Added
 

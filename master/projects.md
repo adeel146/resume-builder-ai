@@ -78,19 +78,34 @@ for visualizing hierarchies.
 **Stack:** ReactJS, .NET / ASP.NET Core Web API (REST API layer)
 **Tag:** `[Full-Stack]`
 
-Project led end-to-end (planning through delivery) by a 4-person team; 20+ interactive,
-responsive ReactJS components with a .NET (ASP.NET Core Web API) layer for core application
-data flows.
+Centralized project-management platform adopted across 3 organizations, led end-to-end
+(planning through delivery) with a 4-person team. Approximately 50 interactive, responsive
+ReactJS components with 90%+ core-component test coverage using Jest/React Testing Library,
+plus a .NET (ASP.NET Core Web API) layer for core application data flows. Replaced Excel
+records with centralized task/bug tracking and 100% bug traceability; supported project/task
+management, Kanban boards, deadlines, priorities, notifications, attachments, progress/timeline
+dashboards, ticket-linked pull requests, record search/filtering/sorting/pagination, and
+authentication with role-based permissions.
+
+The user supplied these expanded frontend details on November 18, 2026; the approximately
+50-component estimate supersedes the earlier 20+ count.
 
 ## BASF Battery Recycling Platform (with BMW)
 
 **Employer:** ILI Digital — 2022–2023
-**Stack:** ReactJS, .NET / ASP.NET Core Web API (REST API layer)
+**Stack:** ReactJS, Axios, React Bootstrap, SCSS, Formik, Yup, i18next, .NET / ASP.NET Core Web API (REST API layer)
 **Tag:** `[Full-Stack]`
 
 Joint BMW–BASF battery recycling project spanning BMW Dealer, BASF Logistics, and BMW OEM
 roles, integrated via a .NET (ASP.NET Core Web API) layer; fully automated the recycling order
-process (100% automation, cutting order-processing time by ~70%).
+process (100% automation, cutting order-processing time by ~70%). Built 10+ ReactJS pages with
+reusable dashboard/table components, covering dealer collection requests and scheduling,
+logistics assignments and packaging orders, and OEM monitoring through completion. Frontend
+work included authentication and role-aware access, cookie-based sessions, credential-enabled
+requests, centralized unauthorized-session handling, layered Axios API services, i18next
+localization, form validation with Formik/Yup, input-sanitization safeguards, and more than
+100 React component unit test cases. The sanitization mechanism was not specified; Formik/Yup
+alone must not be presented as XSS protection.
 
 ## mcyclo
 
